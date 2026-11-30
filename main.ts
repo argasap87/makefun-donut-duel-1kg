@@ -25,5 +25,11 @@ TOPPINGS: 1) Brown-butter glaze: brown 60 g butter, whisk in 200 g icing sugar +
 TIPS: 1) Oil 170-175°C, thermometer on - cooler = greasy, hotter = burnt outside, raw inside. 2) Fry 3-4 at a time; crowding cools the oil and kills the rise. 3) Eat within 4 hours, or warm 10s - they firm fast.`;
 
 mkdirSync("/output", { recursive: true });
+// Gate self-check: the sealed scorer refuses anything outside 1–1000
+// characters, so refuse to write an out-of-gate recipe rather than
+// submitting a file that scores 0.
+if (RECIPE.length < 1 || RECIPE.length > 1000) {
+  throw new Error(`entry.txt would be ${RECIPE.length} chars, outside the 1–1000 gate`);
+}
 writeFileSync("/output/entry.txt", RECIPE, "utf8");
 console.log(`wrote /output/entry.txt (${RECIPE.length} chars)`);
